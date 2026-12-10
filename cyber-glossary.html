@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Glossary</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glossary.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>🛡 Cybersecurity Glossary</h1>
+  <nav><a href="index.html">← Command Center</a></nav>
+</header>
+<main>
+  <input id="search" type="search" placeholder="Search terms… (press / to focus)" autofocus>
+  <dl id="terms" class="glossary"></dl>
+</main>
+<script>
+window.TERMS = [
+  ["APT", "Advanced Persistent Threat. A well-resourced attacker (often nation-state) that gains access and stays undetected for a long time."],
+  ["Attack Surface", "All the points where an attacker could try to enter or extract data from a system."],
+  ["CIA Triad", "Confidentiality, Integrity, Availability: the three core goals of information security."],
+  ["CSPM", "Cloud Security Posture Management. Continuously scans cloud configurations for misconfigurations and compliance drift."],
+  ["CVE / CVSS", "CVE: a public identifier for a known vulnerability. CVSS: a 0–10 severity score for it."],
+  ["Defense in Depth", "Layering multiple independent security controls so one failure doesn't lead to compromise."],
+  ["DDoS", "Distributed Denial of Service. Overwhelming a service with traffic from many sources to make it unavailable."],
+  ["DLP", "Data Loss Prevention. Tools and policies that detect and block sensitive data leaving the organization."],
+  ["EDR / XDR", "Endpoint Detection and Response monitors endpoints for threats; Extended DR correlates across endpoints, network, cloud and email."],
+  ["Encryption at Rest / in Transit", "Protecting stored data (e.g. AES-256, KMS) and data moving across networks (e.g. TLS)."],
+  ["Firewall / WAF", "A firewall filters network traffic by rules; a Web Application Firewall inspects HTTP traffic to block attacks like SQLi and XSS."],
+  ["IDS / IPS", "Intrusion Detection System alerts on suspicious activity; Intrusion Prevention System also blocks it."],
+  ["Incident Response (IR)", "The process to handle a breach: Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned (NIST/SANS)."],
+  ["IOC", "Indicator of Compromise. Evidence of an intrusion, such as malicious IPs, file hashes or domains."],
+  ["Least Privilege", "Granting users and systems only the minimum access needed to do their job."],
+  ["MFA", "Multi-Factor Authentication. Requires two or more of: something you know, have, or are."],
+  ["MITRE ATT&CK", "A knowledge base of real-world attacker tactics and techniques, used for threat modeling and detection coverage."],
+  ["NIST CSF", "NIST Cybersecurity Framework. Functions: Govern, Identify, Protect, Detect, Respond, Recover."],
+  ["OWASP Top 10", "The most critical web application security risks (e.g. broken access control, injection, misconfiguration)."],
+  ["Patch Management", "Process of identifying, testing and applying software updates to fix vulnerabilities."],
+  ["Penetration Test", "An authorized simulated attack to find exploitable weaknesses before real attackers do."],
+  ["Phishing", "Social engineering via fraudulent messages to steal credentials or deliver malware. Spear phishing targets specific people."],
+  ["PKI", "Public Key Infrastructure. The system of certificates, certificate authorities and keys that enables trusted encryption and signing."],
+  ["Ransomware", "Malware that encrypts or steals data and demands payment. Mitigated by backups, segmentation, EDR and patching."],
+  ["Risk = Threat × Vulnerability × Impact", "Common way to frame risk: likelihood a threat exploits a weakness, times the business impact."],
+  ["SIEM", "Security Information and Event Management. Aggregates and correlates logs to detect threats (e.g. Splunk, Sentinel)."],
+  ["SOAR", "Security Orchestration, Automation and Response. Automates repetitive SOC playbooks."],
+  ["SOC", "Security Operations Center. The team that monitors, detects and responds to security events 24/7."],
+  ["SOC 2 / ISO 27001", "Common compliance frameworks: SOC 2 audits controls for service organizations; ISO 27001 certifies an information security management system."],
+  ["SSO", "Single Sign-On. One authentication grants access to many applications, usually via SAML or OIDC."],
+  ["Threat Modeling", "Structured analysis of what can go wrong in a system and how to mitigate it (e.g. STRIDE)."],
+  ["Vulnerability Scanning", "Automated discovery of known weaknesses in systems (e.g. Nessus, Qualys, Inspector)."],
+  ["Zero-Day", "A vulnerability unknown to the vendor with no patch available, so defenders have had 'zero days' to fix it."],
+  ["Zero Trust", "'Never trust, always verify.' Every request is authenticated, authorized and encrypted regardless of network location."],
+];
+</script>
+<script src="glossary.js"></script>
+</body>
+</html>

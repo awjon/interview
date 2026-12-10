@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Infrastructure Glossary</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glossary.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>☁ Cloud Infrastructure Glossary</h1>
+  <nav><a href="index.html">← Command Center</a></nav>
+</header>
+<main>
+  <input id="search" type="search" placeholder="Search terms… (press / to focus)" autofocus>
+  <dl id="terms" class="glossary"></dl>
+</main>
+<script>
+window.TERMS = [
+  ["Auto Scaling", "Automatically adds or removes compute capacity based on load or a schedule, so you pay for what you need and stay available under spikes."],
+  ["Availability Zone (AZ)", "One or more isolated data centers within a region. Spreading workloads across AZs protects against a single facility failure."],
+  ["Blue/Green Deployment", "Running two identical environments; traffic is switched from the old (blue) to the new (green) version, allowing instant rollback."],
+  ["CDN", "Content Delivery Network. Caches content at edge locations close to users to reduce latency (e.g. CloudFront, Azure Front Door, Cloud CDN)."],
+  ["CI/CD", "Continuous Integration / Continuous Delivery. Automated pipelines that build, test and deploy code on every change."],
+  ["Container", "A lightweight, portable package of an application and its dependencies that shares the host OS kernel (e.g. Docker)."],
+  ["Disaster Recovery (DR)", "Plans and infrastructure to restore service after a major outage. Strategies range from backup/restore to pilot light, warm standby and multi-site active/active."],
+  ["Elasticity", "The ability to scale resources up and down quickly in response to demand."],
+  ["FaaS / Serverless", "Function as a Service. Run code without managing servers; billed per execution (e.g. AWS Lambda, Azure Functions, Cloud Functions)."],
+  ["High Availability (HA)", "Designing systems to minimize downtime, typically through redundancy across AZs and eliminating single points of failure."],
+  ["Hybrid Cloud", "A mix of on-premises infrastructure and public cloud, connected so workloads and data can move between them."],
+  ["IaaS", "Infrastructure as a Service. Rent virtual machines, storage and networks; you manage the OS and up (e.g. EC2, Azure VMs, GCE)."],
+  ["IaC", "Infrastructure as Code. Defining infrastructure in version-controlled files (Terraform, CloudFormation, Bicep, Pulumi) for repeatable deployments."],
+  ["IAM", "Identity and Access Management. Controls who (users, roles, services) can do what on which resources."],
+  ["Kubernetes (K8s)", "Open-source container orchestration platform that schedules, scales and heals containers (EKS, AKS, GKE are managed versions)."],
+  ["Load Balancer", "Distributes incoming traffic across multiple targets. Layer 4 (network) or Layer 7 (application/HTTP)."],
+  ["Multi-Cloud", "Using services from more than one cloud provider, for resilience, best-of-breed services or avoiding lock-in."],
+  ["Multi-Tenancy", "Multiple customers sharing the same infrastructure while kept logically isolated."],
+  ["Object Storage", "Flat storage for unstructured data accessed via API (S3, Azure Blob, GCS). Highly durable and cheap at scale."],
+  ["Observability", "Understanding system state from its outputs: metrics, logs and traces (e.g. CloudWatch, Datadog, Prometheus/Grafana)."],
+  ["PaaS", "Platform as a Service. The provider manages runtime and infrastructure; you deploy code (e.g. Elastic Beanstalk, App Service, App Engine)."],
+  ["Region", "A geographic area containing multiple Availability Zones. Choice is driven by latency, compliance and service availability."],
+  ["RPO", "Recovery Point Objective. Maximum acceptable data loss, measured in time (e.g. 'we can lose at most 15 minutes of data')."],
+  ["RTO", "Recovery Time Objective. Maximum acceptable time to restore service after an outage."],
+  ["SaaS", "Software as a Service. Complete applications delivered over the internet (e.g. Microsoft 365, Salesforce)."],
+  ["Service Mesh", "Infrastructure layer handling service-to-service traffic, security (mTLS) and observability (e.g. Istio, Linkerd)."],
+  ["Shared Responsibility Model", "The cloud provider secures the cloud (hardware, facilities); the customer secures what they put in the cloud (data, IAM, configuration)."],
+  ["SLA / SLO / SLI", "SLA: contractual uptime promise. SLO: internal target. SLI: the actual measured metric (e.g. 99.95% of requests succeed)."],
+  ["Subnet", "A range of IP addresses within a VPC. Public subnets route to the internet; private subnets do not directly."],
+  ["Terraform", "HashiCorp's multi-cloud IaC tool using declarative HCL; tracks deployed resources in a state file."],
+  ["TCO", "Total Cost of Ownership. Full cost of a solution including compute, licensing, people and operations, used to compare cloud vs. on-prem."],
+  ["VPC / VNet", "Virtual Private Cloud (AWS/GCP) or Virtual Network (Azure). An isolated private network in the cloud."],
+  ["VPN / Direct Connect", "Ways to connect on-prem to cloud: encrypted tunnels over the internet (VPN), or dedicated private links (Direct Connect, ExpressRoute, Interconnect)."],
+  ["Well-Architected Framework", "Provider best-practice pillars: operational excellence, security, reliability, performance efficiency, cost optimization, sustainability."],
+];
+</script>
+<script src="glossary.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Command Center</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Interview Command Center</h1>
+  <nav>
+    <a id="link-cloud" target="_blank" rel="noopener">☁ Cloud Glossary</a>
+    <a id="link-cyber" target="_blank" rel="noopener">🛡 Cyber Glossary</a>
+    <a id="link-resume" target="_blank" rel="noopener">📄 Resume</a>
+  </nav>
+</header>
+
+<main>
+  <p class="hint">“Tell me about a time when you…” — click a keyword, or type to jump. <kbd>Esc</kbd> closes.</p>
+  <div id="grid" class="grid"></div>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="m-keyword">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <h2 id="m-keyword"></h2>
+    <p class="question" id="m-question"></p>
+    <dl class="star">
+      <dt>S<span>ituation</span></dt><dd id="m-s"></dd>
+      <dt>T<span>ask</span></dt><dd id="m-t"></dd>
+      <dt>A<span>ction</span></dt><dd id="m-a"></dd>
+      <dt>R<span>esult</span></dt><dd id="m-r"></dd>
+    </dl>
+    <p class="tags" id="m-tags"></p>
+  </div>
+</div>
+
+<script src="stories.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
