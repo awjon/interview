@@ -4,51 +4,76 @@ document.getElementById("link-resume").href = LINKS.resume;
 
 const grid = document.getElementById("grid");
 const modal = document.getElementById("modal");
-const sorted = [...STORIES].sort((a, b) => a.keyword.localeCompare(b.keyword));
-const EMPTY = "— add this in stories.js —";
+const $ = (id) => document.getElementById(id);
+const sorted = [...QUESTIONS].sort((a, b) => a.keyword.localeCompare(b.keyword));
 
-sorted.forEach((story) => {
+sorted.forEach((q) => {
   const btn = document.createElement("button");
   btn.className = "tile";
-  btn.textContent = story.keyword;
-  if (!story.situation && !story.action) btn.classList.add("empty");
-  btn.addEventListener("click", () => open(story));
+  const story = STORIES[q.story];
+  btn.innerHTML = `<span class="kw"></span><span class="sub"></span>`;
+  btn.querySelector(".kw").textContent = q.keyword;
+  btn.querySelector(".sub").textContent = story ? story.title : "no story yet";
+  if (!story) btn.classList.add("empty");
+  btn.addEventListener("click", () => open(q, q.story));
   grid.appendChild(btn);
 });
 
-function setText(id, value) {
-  const el = document.getElementById(id);
-  el.textContent = value || EMPTY;
-  el.classList.toggle("missing", !value);
+function fillList(id, items) {
+  const ul = $(id);
+  ul.innerHTML = "";
+  (items || []).forEach((text) => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    ul.appendChild(li);
+  });
 }
 
-function open(story) {
-  setText("m-keyword", story.keyword);
-  setText("m-question", story.question);
-  setText("m-s", story.situation);
-  setText("m-t", story.task);
-  setText("m-a", story.action);
-  setText("m-r", story.result);
-  const tags = document.getElementById("m-tags");
-  tags.textContent = story.tags && story.tags.length ? "Also works for: " + story.tags.join(", ") : "";
+// Show question q using story `key` (the main story, or its backup).
+function open(q, key) {
+  const story = STORIES[key] || { title: "Add a story in stories.js", principles: [] };
+  const isBackup = key !== q.story;
+  $("m-question").textContent = q.question;
+  $("m-cat").textContent = (isBackup ? "BACKUP STORY · " : "") +
+    [story.num, story.category].filter(Boolean).join(" · ");
+  $("m-title").textContent = story.title;
+  $("m-principles").textContent = story.principles.join(" · ");
+  $("m-angle").textContent = !isBackup && q.angle ? q.angle : "";
+  fillList("m-s", story.s);
+  fillList("m-t", story.t);
+  fillList("m-a", story.a);
+  fillList("m-r", story.r);
+
+  const btn = $("m-backup");
+  const otherKey = isBackup ? q.story : q.backup;
+  if (otherKey && STORIES[otherKey]) {
+    btn.hidden = false;
+    btn.textContent = (isBackup ? "← Back to main story: " : "Backup story → ") + STORIES[otherKey].title;
+    btn.onclick = () => open(q, otherKey);
+  } else {
+    btn.hidden = true;
+  }
   modal.hidden = false;
-  document.getElementById("close").focus();
+  $("close").focus();
 }
 
 function close() { modal.hidden = true; }
 
-document.getElementById("close").addEventListener("click", close);
+$("close").addEventListener("click", close);
 modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
 
-// Type a letter or two to jump to a matching tile; Esc closes the popup.
+// Type a letter or two to jump to a matching tile; Esc closes; B toggles backup story.
 let typed = "", typedTimer;
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") return close();
-  if (!modal.hidden || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+  if (!modal.hidden) {
+    if (e.key.toLowerCase() === "b" && !$("m-backup").hidden) $("m-backup").click();
+    return;
+  }
   typed += e.key.toLowerCase();
   clearTimeout(typedTimer);
   typedTimer = setTimeout(() => (typed = ""), 800);
-  const tiles = [...grid.children];
-  const hit = tiles.find((t) => t.textContent.toLowerCase().startsWith(typed));
+  const hit = [...grid.children].find((t) => t.querySelector(".kw").textContent.toLowerCase().startsWith(typed));
   if (hit) hit.focus();
 });

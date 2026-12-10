@@ -10,10 +10,12 @@ Open `index.html` in a browser. No build step and no server needed.
 
 ## Edit your stories
 Everything lives in `stories.js`:
-- Fill in `situation`, `task`, `action` and `result` for each keyword. Tiles with no story yet show a grey edge; filled ones show green.
+- `STORIES` holds each STAR story once: title, principles, and S/T/A/R bullets.
+- `QUESTIONS` has one entry per tile. Each names its main story, a backup story, and a one-line "Lead with" angle.
 - Set the resume link in `LINKS.resume`. Either drop `resume.pdf` in this folder or paste a URL.
 
 ## Shortcuts
 - Type a letter or two (e.g. `le`) to jump to a tile, then press Enter to open it.
+- `B` switches to the backup story (and back).
 - `Esc` closes the popup.
 - On the glossary pages, `/` focuses the search box.

@@ -17,22 +17,25 @@
 </header>
 
 <main>
-  <p class="hint">“Tell me about a time when you…” — click a keyword, or type to jump. <kbd>Esc</kbd> closes.</p>
+  <p class="hint">“Tell me about a time when you…” · type to jump · <kbd>B</kbd> backup story · <kbd>Esc</kbd> close</p>
   <div id="grid" class="grid"></div>
 </main>
 
 <div id="modal" class="modal" hidden>
-  <div class="card" role="dialog" aria-modal="true" aria-labelledby="m-keyword">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="m-title">
     <button class="close" id="close" aria-label="Close">×</button>
-    <h2 id="m-keyword"></h2>
     <p class="question" id="m-question"></p>
+    <p class="cat" id="m-cat"></p>
+    <h2 id="m-title"></h2>
+    <p class="principles" id="m-principles"></p>
+    <p class="angle" id="m-angle"></p>
     <dl class="star">
-      <dt>S<span>ituation</span></dt><dd id="m-s"></dd>
-      <dt>T<span>ask</span></dt><dd id="m-t"></dd>
-      <dt>A<span>ction</span></dt><dd id="m-a"></dd>
-      <dt>R<span>esult</span></dt><dd id="m-r"></dd>
+      <dt>S<span>ituation</span></dt><dd><ul id="m-s"></ul></dd>
+      <dt>T<span>ask</span></dt><dd><ul id="m-t"></ul></dd>
+      <dt>A<span>ction</span></dt><dd><ul id="m-a"></ul></dd>
+      <dt>R<span>esult</span></dt><dd><ul id="m-r"></ul></dd>
     </dl>
-    <p class="tags" id="m-tags"></p>
+    <button class="backup" id="m-backup"></button>
   </div>
 </div>
 

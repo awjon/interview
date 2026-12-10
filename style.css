@@ -57,6 +57,8 @@ kbd {
   cursor: pointer;
   transition: background .12s, transform .12s, border-color .12s;
 }
+.tile { flex-direction: column; gap: 8px; }
+.tile .sub { font-size: .72rem; font-weight: 400; color: var(--muted); line-height: 1.25; }
 .tile.empty { border-left-color: #55606c; }
 .tile:hover, .tile:focus-visible {
   background: var(--tile-hover); border-color: var(--accent);
@@ -76,21 +78,31 @@ kbd {
   background: var(--panel); border: 1px solid #33414f; border-radius: 14px;
   padding: 24px 28px;
 }
-.card h2 { margin: 0 0 4px; color: var(--accent); }
-.question { margin: 0 0 18px; color: var(--muted); font-style: italic; }
+.card h2 { margin: 2px 0 4px; color: var(--accent); font-size: 1.4rem; }
+.question { margin: 0 32px 14px 0; color: var(--muted); font-style: italic; }
+.cat { margin: 0; color: #d4a72c; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.principles { margin: 0 0 12px; color: var(--muted); font-size: .85rem; font-style: italic; }
+.angle { margin: 0 0 16px; padding: 10px 12px; border-left: 3px solid #d4a72c; background: #232b20; border-radius: 6px; line-height: 1.4; }
+.angle::before { content: "Lead with: "; font-weight: 700; color: #d4a72c; }
+.angle:empty { display: none; }
+.star ul { margin: 0; padding-left: 18px; }
+.star li { margin-bottom: 3px; }
+.backup {
+  margin-top: 18px; width: 100%; padding: 10px; font: inherit; font-size: .9rem;
+  color: var(--text); background: var(--tile); border: 1px solid #33414f; border-radius: 8px; cursor: pointer;
+}
+.backup:hover { border-color: var(--accent); }
+.backup[hidden] { display: none; }
 .close {
   position: absolute; top: 10px; right: 14px;
   background: none; border: none; color: var(--muted);
   font-size: 1.8rem; cursor: pointer;
 }
 .close:hover { color: var(--text); }
-.star { margin: 0; display: grid; grid-template-columns: 130px 1fr; gap: 12px 16px; }
+.star { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 14px; }
 .star dt { font-weight: 700; color: var(--accent-2); font-size: 1.1rem; }
 .star dt span { font-weight: 400; color: var(--muted); font-size: .95rem; }
-.star dd { margin: 0; line-height: 1.5; white-space: pre-line; }
-.missing { color: #5d6975; font-style: italic; }
-.tags { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
-.tags:empty { display: none; }
+.star dd { margin: 0; line-height: 1.45; }
 
 @media (max-width: 600px) {
   .grid { gap: 8px; }
