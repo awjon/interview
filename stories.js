@@ -2,9 +2,12 @@
 //  YOUR CONTENT — edit this file.
 //
 //  STORIES   : your STAR stories, written once (bullets, glance-and-go).
+//  impact    : optional headline number (keep it short), shown as a chip above the grid.
 //  QUESTIONS : one per grid tile. Each points at a story, says which
 //              angle to lead with, and names a backup story.
-//              The grid sorts itself A→Z.
+//              `aliases` are extra search words. The grid sorts itself A→Z.
+//  QUICK     : short answers to the non-STAR questions (side panel).
+//  ASK_THEM  : questions to ask the interviewer (side panel checklist).
 // ============================================================
 
 const LINKS = {
@@ -16,6 +19,7 @@ const LINKS = {
 const STORIES = {
   cyber34: {
     num: "01", title: "34-Day Nation-State Cyber Response", category: "Crisis & Execution",
+    impact: "34-day tenant",
     principles: ["Crisis Leadership", "Extreme Time Pressure", "Decisions w/ Incomplete Info", "Bias for Action"],
     s: ["Midnight Blizzard password-spray compromised internal MS systems",
         "IR / Threat Intel / Red Team needed an isolated env to keep hunting",
@@ -32,6 +36,7 @@ const STORIES = {
   },
   msshield: {
     num: "02", title: "MSShield Governance & Intake Framework", category: "Strategy & Systems",
+    impact: "42 tickets cut",
     principles: ["Invent & Simplify", "System from Scratch", "Structure in Chaos", "Stakeholder vs. Eng Bandwidth"],
     s: ["MSShield: high-risk isolated tenant (IR, SOC, SSIRP)",
         "Post-launch requests flooding in via IM/email; no intake, no priorities",
@@ -47,6 +52,7 @@ const STORIES = {
   },
   sfi: {
     num: "03", title: "3 SFI KRs Through Org Chaos", category: "Leadership & Influence",
+    impact: "3/3 KRs on time",
     principles: ["Change Management", "Disagree & Commit", "On Track Despite Chaos", "Beyond Scope"],
     s: ["10 months: new VP, new CISO, PM manager changed 2×, eng reorg'd into Endpoint Security",
         "Owned 3 high-visibility SFI KRs (secure tenants, <1% config errors, WOBO enforcement)",
@@ -91,6 +97,7 @@ const STORIES = {
   },
   eudb: {
     num: "06", title: "EUDB Go-Live: 108K Users", category: "Strategy & Systems",
+    impact: "108K users",
     principles: ["Customer Obsession", "Highest Standards", "Large-Scale Launch End-to-End", "Ahead of Schedule"],
     s: ["Early Security TPM project: production AVD for EU data sovereignty",
         "108K EU users, hundreds of teams' tools, hard GC deadline",
@@ -120,6 +127,7 @@ const STORIES = {
   },
   automation: {
     num: "08", title: "65% Manual Approval Reduction via Automation", category: "Automation & Data",
+    impact: "−65% approvals",
     principles: ["Bias for Action", "Frugality", "Automation Solved Business Problem", "Fixed What No One Asked"],
     s: ["Gov-related program: auxiliary tenant approval queue slow + backed up",
         "Manual reviews ate eng time; no criteria, no data, no owner"],
@@ -134,6 +142,7 @@ const STORIES = {
   },
   fasttrack: {
     num: "09", title: "Microsoft FastTrack: 53% Lead Time Reduction", category: "Strategy & Systems",
+    impact: "−53% lead time",
     principles: ["Bias for Action", "Invent & Simplify", "Delivery Velocity", "Multiple Workstreams"],
     s: ["3 new programs at once, different reqs/stakeholders",
         "Full Power Apps build per program = weeks; 19 teams overwhelmed",
@@ -148,6 +157,7 @@ const STORIES = {
   },
   starbucks: {
     num: "10", title: "Starbucks UberEats: 5,496 Stores, $4.1M", category: "Strategy & Systems",
+    impact: "$4.1M revenue",
     principles: ["Think Big", "Customer Obsession", "Large Cross-Functional Launch", "Pivoted for Unplanned Use Case"],
     s: ["UberEats delivery launch across 5,496 stores",
         "UberEats allowed no API mods; data had to reach store devices; HA servers unstable",
@@ -163,6 +173,7 @@ const STORIES = {
   },
   marketplace: {
     num: "11", title: "Azure Marketplace: 60% Resolution Time Reduction", category: "Automation & Data",
+    impact: "−60% resolution",
     principles: ["Dive Deep", "Highest Standards", "Data/Process Rigor", "Solved w/ Existing Resources"],
     s: ["DevOps support for 2,000+ Azure publishers",
         "Cases bounced between teams; manual, inconsistent compliance checks",
@@ -194,44 +205,86 @@ const STORIES = {
 };
 
 const QUESTIONS = [
-  { keyword: "Adapt", question: "Tell me about a time when you had to adapt to significant change.",
+  { keyword: "Adapt", aliases: "change, ambiguity, reorg, pivot", question: "Tell me about a time when you had to adapt to significant change.",
     story: "sfi", backup: "atlas", angle: "4 leadership changes in 10 months; re-pitched each new leader, still hit all 3 KRs." },
-  { keyword: "Conflict", question: "Tell me about a time when you had a conflict with a coworker or stakeholder.",
+  { keyword: "Conflict", aliases: "disagreement with peer, difficult person, tension, coworker", question: "Tell me about a time when you had a conflict with a coworker or stakeholder.",
     story: "msshield", backup: "starbucks", angle: "Stakeholders vs. engineers fighting for bandwidth; fixed it with one intake door." },
-  { keyword: "Customer", question: "Tell me about a time when you went above and beyond for a customer.",
+  { keyword: "Customer", aliases: "client, user, above and beyond", question: "Tell me about a time when you went above and beyond for a customer.",
     story: "eudb", backup: "starbucks", angle: "Extras no one asked for (splash screens, accessibility); 2 more teams came on organically." },
-  { keyword: "Data-Driven", question: "Tell me about a time when you used data to make a decision.",
+  { keyword: "Data-Driven", aliases: "metrics, analysis, numbers, data", question: "Tell me about a time when you used data to make a decision.",
     story: "starbucks", backup: "wobo", angle: "Management said no to capacity; uptime and order data changed it to yes." },
-  { keyword: "Deadline", question: "Tell me about a time when you had to meet a tight deadline.",
+  { keyword: "Deadline", aliases: "time crunch, tight timeline, schedule", question: "Tell me about a time when you had to meet a tight deadline.",
     story: "eudb", backup: "cyber34", angle: "Hard GC deadline, 108K users; delivered 2 sprints early." },
-  { keyword: "Difficult Problem", question: "Tell me about a time when you solved a difficult problem.",
+  { keyword: "Difficult Problem", aliases: "challenge, complex, technical, hardest", question: "Tell me about a time when you solved a difficult problem.",
     story: "marketplace", backup: "starbucks", angle: "Mapped the whole case lifecycle to find the real bottlenecks; 60% faster." },
-  { keyword: "Disagreed", question: "Tell me about a time when you disagreed with your manager or leadership.",
+  { keyword: "Disagreed", aliases: "pushback, push back, challenged, said no, manager, boss", question: "Tell me about a time when you disagreed with your manager or leadership.",
     story: "avd", backup: "starbucks", angle: "Pushed back on custom-per-team images; proposed a standard base image that became the program model." },
-  { keyword: "Failed", question: "Tell me about a time when you failed.",
+  { keyword: "Failed", aliases: "failure, setback, didn't work", question: "Tell me about a time when you failed.",
     story: "wobo", backup: "atlas", angle: "Built a program on the wrong data, owned it to my VP, rebuilt the method." },
-  { keyword: "Feedback", question: "Tell me about a time when you received critical feedback.",
+  { keyword: "Feedback", aliases: "criticism, coaching, criticized", question: "Tell me about a time when you received critical feedback.",
     story: "wobo", backup: "sfi", angle: "Exec admins' pushback was the feedback; listened, revalidated, relaunched as opt-in." },
-  { keyword: "Improved Process", question: "Tell me about a time when you improved a process.",
+  { keyword: "Improved Process", aliases: "efficiency, automation, simplify, streamline", question: "Tell me about a time when you improved a process.",
     story: "marketplace", backup: "fasttrack", angle: "Kanban → sprints, templates, automated flows; 60% faster resolution." },
-  { keyword: "Influenced", question: "Tell me about a time when you influenced others without authority.",
+  { keyword: "Influenced", aliases: "persuade, convince, without authority, stakeholder, buy-in", question: "Tell me about a time when you influenced others without authority.",
     story: "rob", backup: "avd", angle: "Not my KRs; represented my org at VP level and led the ROB." },
-  { keyword: "Initiative", question: "Tell me about a time when you took initiative.",
+  { keyword: "Initiative", aliases: "proactive, ownership, beyond scope, self-starter", question: "Tell me about a time when you took initiative.",
     story: "automation", backup: "rob", angle: "No one owned the approval backlog; I built the automation. −65% approvals, −44% cost." },
-  { keyword: "Leadership", question: "Tell me about a time when you showed leadership.",
+  { keyword: "Leadership", aliases: "led, lead, leader", question: "Tell me about a time when you showed leadership.",
     story: "cyber34", backup: "sfi", angle: "Led SRE team through a nation-state attack; secure tenant in 34 days vs. 3–4 months." },
-  { keyword: "Learned Quickly", question: "Tell me about a time when you had to learn something new quickly.",
+  { keyword: "Learned Quickly", aliases: "new skill, ramp up, unfamiliar", question: "Tell me about a time when you had to learn something new quickly.",
     story: "atlas", backup: "automation", angle: "Learned another team's scrum, tooling and capacity model to turn a delay into a roadmap." },
-  { keyword: "Limited Info", question: "Tell me about a time when you made a decision with limited information.",
+  { keyword: "Limited Info", aliases: "uncertainty, incomplete, ambiguous, risk", question: "Tell me about a time when you made a decision with limited information.",
     story: "cyber34", backup: "avd", angle: "Active attack, requirements changing daily; set benchmarks per dependency and moved." },
-  { keyword: "Mentored", question: "Tell me about a time when you mentored or helped others grow.",
+  { keyword: "Mentored", aliases: "coach, grew, develop, teach", question: "Tell me about a time when you mentored or helped others grow.",
     story: "rob", backup: "atlas", angle: "Picked and grew 3 coworkers to cover the ROB; office hours for other teams." },
-  { keyword: "Mistake", question: "Tell me about a time when you made a mistake.",
+  { keyword: "Mistake", aliases: "error, wrong, regret", question: "Tell me about a time when you made a mistake.",
     story: "wobo", backup: "atlas", angle: "Wrong data source; told my VP before patching. \"Trust but verify — with the right source.\"" },
-  { keyword: "Pressure", question: "Tell me about a time when you worked under pressure.",
+  { keyword: "Pressure", aliases: "stress, crisis, urgent", question: "Tell me about a time when you worked under pressure.",
     story: "cyber34", backup: "starbucks", angle: "Nation-state attack, CISO War Room daily; 34 days." },
-  { keyword: "Priorities", question: "Tell me about a time when you juggled competing priorities.",
+  { keyword: "Priorities", aliases: "juggle, multitask, competing, prioritize, conflicting", question: "Tell me about a time when you juggled competing priorities.",
     story: "fasttrack", backup: "sfi", angle: "3 programs at once, 19 teams, $61M at risk; smallest first to validate." },
-  { keyword: "Teamwork", question: "Tell me about a time when you worked on a team to achieve a goal.",
+  { keyword: "Teamwork", aliases: "collaborate, cross-functional, partner", question: "Tell me about a time when you worked on a team to achieve a goal.",
     story: "starbucks", backup: "cyber34", angle: "4 AM syncs with UberEats eng; regional managers through COVID; 5,496 stores." },
+];
+
+// Non-STAR questions that come up in almost every interview.
+// DRAFTS built from your stories: rewrite them in your own words.
+const QUICK = [
+  { title: "Tell me about yourself", points: [
+      "PRESENT: Security TPM, Microsoft. Isolated tenants, AVD/VDI, SFI security KRs",
+      "PAST: Azure Marketplace (−60% resolution), FastTrack (−53% lead time), Starbucks UberEats ($4.1M)",
+      "PROOF: stood up a secure tenant in 34 days during a nation-state attack",
+      "FUTURE: why this role is the next step → tie to their mission",
+  ]},
+  { title: "Why are you looking / leaving?", points: [
+      "Keep it forward-looking: what you want more of, not what you're escaping",
+      "(fill in)",
+  ]},
+  { title: "Why this company / role?", points: [
+      "(fill in per company: product, mission, team; use the Company box above)",
+  ]},
+  { title: "Greatest strength", points: [
+      "Structure in chaos: turning messy, high-pressure programs into repeatable systems",
+      "Evidence: MSShield intake (42 tickets cut), QTM at FastTrack, 34-day tenant",
+  ]},
+  { title: "Weakness", points: [
+      "(fill in: a real one, plus what you do about it)",
+      "Possible: trusting data too quickly → WOBO taught \"trust but verify, with the right source\"",
+  ]},
+  { title: "Salary expectations", points: [
+      "Deflect early: \"I'd like to learn more about the role first. What range is budgeted?\"",
+      "If pressed: give a researched range, top of range = your target",
+  ]},
+];
+
+// Questions to ask them. Check them off in the side panel as you go.
+const ASK_THEM = [
+  "What does success look like in the first 90 days?",
+  "What's the biggest challenge the team is facing right now?",
+  "How do PMs/TPMs and engineering split ownership here?",
+  "How are priorities set when security and delivery pull in different directions?",
+  "What do you enjoy most about working on this team?",
+  "How is performance measured for this role?",
+  "Is there anything in my background that gives you pause?",
+  "What are the next steps in the process?",
 ];

@@ -13,29 +13,97 @@
     <a id="link-cloud" target="_blank" rel="noopener">☁ Cloud Glossary</a>
     <a id="link-cyber" target="_blank" rel="noopener">🛡 Cyber Glossary</a>
     <a id="link-resume" target="_blank" rel="noopener">📄 Resume</a>
+    <button id="btn-practice" class="navbtn" title="Practice mode (P)">🎲 Practice</button>
+    <button id="btn-help" class="navbtn" title="Keyboard shortcuts (?)">?</button>
   </nav>
 </header>
 
-<main>
-  <p class="hint">“Tell me about a time when you…” · type to jump · <kbd>B</kbd> backup story · <kbd>Esc</kbd> close</p>
-  <div id="grid" class="grid"></div>
-</main>
+<section class="sessionbar">
+  <input id="s-company" placeholder="Company" aria-label="Company">
+  <input id="s-role" placeholder="Role" aria-label="Role">
+  <input id="s-interviewer" placeholder="Interviewer(s)" aria-label="Interviewer">
+  <div class="clock">
+    <span id="clock-time">0:00</span>
+    <button id="clock-btn">▶ Start call</button>
+  </div>
+  <span id="told-count" class="told-count"></span>
+  <button id="btn-reset" class="ghost" title="Clear fields, told stories, notes and clock">↺ New interview</button>
+</section>
+
+<div class="layout">
+  <main>
+    <div class="searchrow">
+      <input id="search" type="search" placeholder="🔍 Search (press /)" aria-label="Search" autocomplete="off">
+      <div id="impact" class="impact" aria-label="Headline numbers"></div>
+    </div>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <aside id="panel" class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="notes">📝 Notes</button>
+      <button class="tab" data-tab="ask">❓ Ask them</button>
+      <button class="tab" data-tab="quick">⚡ Quick answers</button>
+    </div>
+    <div class="tabpane" id="tab-notes">
+      <div class="notes-tools">
+        <button id="stamp" title="Insert a timestamp (N focuses notes)">⏱ Timestamp</button>
+        <span class="muted small">Saved automatically</span>
+      </div>
+      <textarea id="notes" placeholder="Names, things they care about, follow-ups…"></textarea>
+    </div>
+    <div class="tabpane" id="tab-ask" hidden><ul id="ask-list" class="checklist"></ul></div>
+    <div class="tabpane" id="tab-quick" hidden><div id="quick-list"></div></div>
+  </aside>
+</div>
 
 <div id="modal" class="modal" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="m-title">
-    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="card-top">
+      <span id="m-timer" class="timer" title="Aim for about 2 minutes">0:00</span>
+      <button class="close" id="close" aria-label="Close">×</button>
+    </div>
     <p class="question" id="m-question"></p>
-    <p class="cat" id="m-cat"></p>
-    <h2 id="m-title"></h2>
-    <p class="principles" id="m-principles"></p>
-    <p class="angle" id="m-angle"></p>
-    <dl class="star">
-      <dt>S<span>ituation</span></dt><dd><ul id="m-s"></ul></dd>
-      <dt>T<span>ask</span></dt><dd><ul id="m-t"></ul></dd>
-      <dt>A<span>ction</span></dt><dd><ul id="m-a"></ul></dd>
-      <dt>R<span>esult</span></dt><dd><ul id="m-r"></ul></dd>
+    <div id="m-practice" class="practice" hidden>
+      <p class="muted">Answer out loud, then reveal your notes.</p>
+      <button id="m-reveal" class="primary">Reveal story (Space)</button>
+      <button id="m-next" class="ghost">Next question (R)</button>
+    </div>
+    <div id="m-body">
+      <p id="m-warn" class="warn" hidden></p>
+      <p class="cat" id="m-cat"></p>
+      <h2 id="m-title"></h2>
+      <p class="principles" id="m-principles"></p>
+      <p class="angle" id="m-angle"></p>
+      <dl class="star">
+        <dt>S<span>ituation</span></dt><dd><ul id="m-s"></ul></dd>
+        <dt>T<span>ask</span></dt><dd><ul id="m-t"></ul></dd>
+        <dt>A<span>ction</span></dt><dd><ul id="m-a"></ul></dd>
+        <dt>R<span>esult</span></dt><dd><ul id="m-r"></ul></dd>
+      </dl>
+      <div class="card-actions">
+        <button id="m-told" class="toldbtn"></button>
+        <button class="backup" id="m-backup"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="help" class="modal" hidden>
+  <div class="card help-card" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+    <button class="close" data-close="help" aria-label="Close">×</button>
+    <h2>Keyboard shortcuts</h2>
+    <dl class="keys">
+      <dt><kbd>/</kbd></dt><dd>Search (Enter opens the first match)</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close popup / clear search</dd>
+      <dt><kbd>B</kbd></dt><dd>Switch to backup story</dd>
+      <dt><kbd>T</kbd></dt><dd>Mark story as told</dd>
+      <dt><kbd>N</kbd></dt><dd>Jump to notes</dd>
+      <dt><kbd>P</kbd></dt><dd>Practice mode</dd>
+      <dt><kbd>Space</kbd> / <kbd>R</kbd></dt><dd>Practice: reveal / next question</dd>
+      <dt><kbd>?</kbd></dt><dd>This help</dd>
     </dl>
-    <button class="backup" id="m-backup"></button>
+    <p class="muted small">Told stories, notes and the call clock are saved in this browser until you click “New interview”.</p>
   </div>
 </div>
 
