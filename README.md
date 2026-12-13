@@ -12,6 +12,8 @@ A one-page reference to keep open during interview calls.
 - **Practice mode** (`P`): random question with a timer, story hidden until you reveal it.
 - **Top links:** cloud glossary, cybersecurity glossary, resume.
 
+**On your phone:** a bottom tab bar switches between Stories, Notes, Ask them and Quick answers. Story popups open full-screen; swipe sideways for the backup story. Open the hosted URL and use **Add to Home Screen** to install it like an app; it then works offline too. (Offline mode needs a web address. It doesn't work when `index.html` is opened as a file.)
+
 Notes, told stories and the clock are saved in your browser (localStorage) until you click "New interview".
 
 ## Edit your stories
@@ -21,6 +23,9 @@ Everything lives in `stories.js`:
 - `QUESTIONS` has one entry per tile. Each names its main story, a backup story, a one-line "Lead with" angle, and `aliases` (extra search words).
 - `QUICK` and `ASK_THEM` fill the side panel.
 - Set the resume link in `LINKS.resume`. Either drop `resume.pdf` in this folder or paste a URL.
+
+## Updating the offline copy
+The installed app shows the cached copy first and picks up changes on the next launch. If you rename or remove files, bump `VERSION` in `sw.js`.
 
 ## Shortcuts
 Press `?` in the app for the full list.

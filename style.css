@@ -229,9 +229,91 @@ main { flex: 1; min-width: 0; padding: 14px 24px 30px; }
 .keys dd { margin: 0; }
 
 @media (max-width: 1100px) {
-  .layout { flex-direction: column; }
+  .layout { flex-direction: column; align-items: stretch; }
   .panel { width: 100%; min-height: 0; border-left: none; border-top: 1px solid #2a3542; }
-  .grid, .searchrow { max-width: 860px; }
+  .searchrow { max-width: 860px; }
+  .grid { max-width: min(860px, calc((100vh - 350px) * 0.8)); }
   .searchrow { flex-direction: column; align-items: stretch; }
   #search { flex-basis: auto; }
+}
+
+/* ---------- phone layout ---------- */
+* { -webkit-tap-highlight-color: transparent; }
+.details-toggle, .mobilenav { display: none; }
+@media (hover: none) {
+  .tile:hover { transform: none; }
+  #btn-help { display: none; }
+}
+
+@media (max-width: 700px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+
+  /* compact header: title + a single scrollable row of links */
+  .topbar { padding: calc(10px + env(safe-area-inset-top)) 14px 10px; gap: 8px; }
+  .topbar h1 { display: none; } /* the browser tab / home-screen name already says it */
+  .topbar nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar a, .navbtn { padding: 7px 11px; font-size: .85rem; white-space: nowrap; }
+
+  /* interview details fold away behind one line */
+  .sessionbar { padding: 8px 14px; gap: 8px; }
+  .details-toggle {
+    display: block; flex: 1; min-width: 0; text-align: left; padding: 7px 10px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--text); background: none; border: 1px dashed #33414f; border-radius: 8px; font-size: .9rem;
+  }
+  .sessionbar input, #btn-reset { display: none; }
+  .sessionbar.open input { display: block; width: 100%; order: 2; }
+  .sessionbar.open #btn-reset { display: block; order: 3; margin-left: 0; }
+  .clock { margin-left: 0; }
+  .told-count { display: none; }
+
+  /* main view */
+  main { padding: 12px 14px 20px; }
+  .searchrow { flex-direction: column; align-items: stretch; gap: 8px; }
+  #search { flex-basis: auto; font-size: 16px; } /* 16px stops iOS zooming in on focus */
+  .impact { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .impact::-webkit-scrollbar { display: none; }
+  .chip { white-space: nowrap; flex-shrink: 0; }
+  .grid { max-width: none; gap: 8px; }
+  .tile { font-size: .88rem; padding: 6px; border-radius: 10px; aspect-ratio: 1 / .82; }
+  .tile .badge { top: 4px; right: 4px; font-size: .6rem; padding: 1px 5px; }
+
+  /* bottom tab bar switches between the grid and the side-panel views */
+  .mobilenav {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--panel); border-top: 1px solid #2a3542;
+  }
+  .mobilenav button {
+    flex: 1; padding: 8px 0 10px; background: none; border: none; cursor: pointer;
+    color: var(--muted); font-size: .72rem; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .mobilenav button span { font-size: 1.25rem; }
+  .mobilenav button.active { color: var(--accent); }
+  body:not([data-view="stories"]) main { display: none; }
+  body[data-view="stories"] .panel { display: none; }
+  .panel { width: 100%; min-height: calc(100vh - 230px); border: none; }
+  .panel .tabs { display: none; }
+  #notes { min-height: 50vh; font-size: 16px; }
+  .sessionbar input { font-size: 16px; }
+
+  /* story popup becomes a full-screen sheet */
+  .modal { padding: 0; align-items: stretch; }
+  .card {
+    width: 100%; max-height: none; height: 100%; border-radius: 0; border: none;
+    padding: calc(14px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));
+  }
+  .card-top { top: calc(8px + env(safe-area-inset-top)); right: 10px; }
+  .close { font-size: 2.1rem; padding: 0 6px; }
+  .question { margin-right: 110px; font-size: .95rem; }
+  .card h2 { font-size: 1.25rem; }
+  .card-actions {
+    position: sticky; bottom: calc(-16px - env(safe-area-inset-bottom));
+    background: var(--panel); padding: 10px 0 4px; margin-bottom: -4px;
+  }
+  .toldbtn, .card-actions .backup { padding: 12px 10px; font-size: .9rem; }
+  .card-actions .backup { text-align: left; }
+  #modal .card:has(#m-practice:not([hidden])) { display: flex; flex-direction: column; justify-content: center; }
+  .help-card { height: auto; margin: auto 16px; border-radius: 14px; }
 }

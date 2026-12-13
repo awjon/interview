@@ -1,5 +1,7 @@
 // ---------- helpers & saved state ----------
 const $ = (id) => document.getElementById(id);
+const TOUCH = matchMedia("(hover: none)").matches;
+const hint = (k) => (TOUCH ? "" : ` (${k})`); // keyboard hints only where there's a keyboard
 const KEY = "icc.session.v1";
 const blank = () => ({ company: "", role: "", interviewer: "", notes: "", told: [], asked: [], callStart: null });
 let state = Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || "{}"));
@@ -97,12 +99,12 @@ function render(c) {
   const backupFree = q.backup && STORIES[q.backup] && !state.told.includes(q.backup);
   warn.hidden = !(told && !isBackup && !c.practice);
   warn.textContent = backupFree
-    ? "You already told this story in this interview. Consider the backup (B)."
+    ? `You already told this story in this interview. ${TOUCH ? "Swipe or tap below for the backup." : "Consider the backup (B)."}`
     : "You already told this story in this interview.";
 
   const tb = $("m-told");
   tb.hidden = !STORIES[key];
-  tb.textContent = told ? "✓ Told (T to undo)" : "Mark as told (T)";
+  tb.textContent = told ? "✓ Told" + hint("T to undo") : "Mark as told" + hint("T");
   tb.classList.toggle("on", told);
 
   const btn = $("m-backup");
@@ -233,6 +235,7 @@ $("btn-reset").addEventListener("click", () => {
 // ---------- side panel ----------
 document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => showTab(tab.dataset.tab)));
 function showTab(name) {
+  setView(name);
   document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
   document.querySelectorAll(".tabpane").forEach((p) => (p.hidden = p.id !== "tab-" + name));
 }
@@ -276,6 +279,53 @@ QUICK.forEach(({ title, points }) => {
   });
   $("quick-list").appendChild(d);
 });
+
+// ---------- phone layout ----------
+// On narrow screens the side panel becomes full-screen views picked from a bottom tab bar.
+function setView(view) {
+  document.body.dataset.view = view;
+  document.querySelectorAll(".mobilenav button").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+}
+document.querySelectorAll(".mobilenav button").forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.view === "stories") setView("stories"); else showTab(b.dataset.view);
+  window.scrollTo(0, 0);
+}));
+setView("stories");
+
+// Interview details fold away on phones; the toggle shows the company once it's filled in.
+const sessionbar = $("sessionbar"), detailsToggle = $("details-toggle");
+function updateDetailsLabel() {
+  const open = sessionbar.classList.contains("open");
+  const label = [state.company, state.role].filter(Boolean).join(" · ") || "Add interview details";
+  detailsToggle.textContent = label + (open ? " ▴" : " ▾");
+  detailsToggle.setAttribute("aria-expanded", open);
+}
+detailsToggle.addEventListener("click", () => { sessionbar.classList.toggle("open"); updateDetailsLabel(); });
+["s-company", "s-role"].forEach((id) => $(id).addEventListener("input", updateDetailsLabel));
+updateDetailsLabel();
+
+// Touch devices have no keyboard shortcuts, so drop the key hints.
+if (TOUCH) {
+  document.body.classList.add("touch");
+  search.placeholder = "🔍 Search questions or stories";
+  $("m-reveal").textContent = "Reveal story";
+  $("m-next").textContent = "Next question";
+}
+
+// Swipe left/right on an open story to switch between main and backup.
+let touchX = null;
+modal.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+modal.addEventListener("touchend", (e) => {
+  if (touchX === null || !current || !current.revealed) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 80 && !$("m-backup").hidden) $("m-backup").click();
+});
+
+// Offline support once the app is served from a web address (not when opened as a file).
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js");
+}
 
 // ---------- keyboard ----------
 document.addEventListener("keydown", (e) => {

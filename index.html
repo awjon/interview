@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Interview Command Center</title>
+<meta name="theme-color" content="#1a222c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Interview">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +26,8 @@
   </nav>
 </header>
 
-<section class="sessionbar">
+<section class="sessionbar" id="sessionbar">
+  <button id="details-toggle" class="details-toggle" aria-expanded="false">Add interview details ▾</button>
   <input id="s-company" placeholder="Company" aria-label="Company">
   <input id="s-role" placeholder="Role" aria-label="Role">
   <input id="s-interviewer" placeholder="Interviewer(s)" aria-label="Interviewer">
@@ -56,6 +65,13 @@
     <div class="tabpane" id="tab-quick" hidden><div id="quick-list"></div></div>
   </aside>
 </div>
+
+<nav class="mobilenav" aria-label="Sections">
+  <button data-view="stories" class="active"><span>🗂</span>Stories</button>
+  <button data-view="notes"><span>📝</span>Notes</button>
+  <button data-view="ask"><span>❓</span>Ask them</button>
+  <button data-view="quick"><span>⚡</span>Quick</button>
+</nav>
 
 <div id="modal" class="modal" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="m-title">

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f1419"/>
+  <g fill="#222d3a" stroke="#33414f" stroke-width="6">
+    <rect x="96" y="96" width="140" height="140" rx="24"/>
+    <rect x="276" y="96" width="140" height="140" rx="24"/>
+    <rect x="96" y="276" width="140" height="140" rx="24"/>
+    <rect x="276" y="276" width="140" height="140" rx="24"/>
+  </g>
+  <g fill="#3ddc97">
+    <rect x="96" y="96" width="16" height="140" rx="8"/>
+    <rect x="276" y="96" width="16" height="140" rx="8"/>
+    <rect x="96" y="276" width="16" height="140" rx="8"/>
+  </g>
+  <rect x="276" y="276" width="16" height="140" rx="8" fill="#4fa3ff"/>
+  <text x="166" y="190" font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#3ddc97" text-anchor="middle">S</text>
+  <text x="346" y="190" font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#3ddc97" text-anchor="middle">T</text>
+  <text x="166" y="370" font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#3ddc97" text-anchor="middle">A</text>
+  <text x="346" y="370" font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#4fa3ff" text-anchor="middle">R</text>
+</svg>
